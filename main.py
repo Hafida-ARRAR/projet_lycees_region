@@ -1,3 +1,4 @@
+import matplotlib.pyplot as plt
 import pandas as pd
 
 # lire des fichiers
@@ -99,3 +100,14 @@ lycees_ips_cor = round(
 )
 
 print(f"Corrélation entre l'IPS et le taux de mentions : {lycees_ips_cor}")
+
+# Nuage de points : IPS et taux de mentions, une couleur par secteur
+
+public = lycees_ips_na[lycees_ips_na["secteur"] == "public"]
+prive = lycees_ips_na[lycees_ips_na["secteur"] == "privé sous contrat"]
+
+
+plt_nuage = plt.scatter(prive["ips_voie_gt"], prive["taux_men_total"])
+plt.show()
+plt_nuage1 = plt.scatter(prive["ips_voie_gt"], prive["taux_men_total"])
+plt.show()
