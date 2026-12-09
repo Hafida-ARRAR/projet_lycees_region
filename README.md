@@ -4,12 +4,15 @@ Dans la région Nouvelle Aquitaine, les lycées privés font-ils mieux que les l
 
 De quels lycées parle-t-on ?
 
-Les 69 lycées généraux et technologiques du Rhône, bac 2025 : 32 privés sous contrat, 37 publics
+Les 180 lycées généraux et technologiques de la Nouvelle-Aquitaine, bac 2025 : 46 privés sous contrat, 134 publics
 Mieux en quoi ?
+
 Taux de réussite au bac, taux de mentions ou valeur ajoutée (écart entre le résultat observé et le résultat attendu compte tenu des élèves accueillis)
+
 L'exemple suit le taux de mentions
 À élèves comparables ?
-IPS moyen : 136.3 dans les lycées privés sous contrat, 111.6 dans les lycées public
+
+IPS moyen : 129.19  dans les lycées privés sous contrat, 114.51 dans les lycées public
 de quels lycées parle-t-on ?
 mieux en quoi ?
 à élèves comparables ?
