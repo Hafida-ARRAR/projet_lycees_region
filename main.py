@@ -61,6 +61,7 @@ print(ips_nouvelle_aquitaine.shape)
 
 # choix des colonnes
 ips_nouvelle_aquitaine = ips_nouvelle_aquitaine[["uai", "ips_voie_gt"]]
+
 print("IPS SANS LES VIDES")
 
 # retrait des valeurs nulles
@@ -88,3 +89,12 @@ print(par_secteur)
 moyenne_ips = lycees_ips["ips_voie_gt"].mean()
 
 print(moyenne_ips)
+
+
+resultats = lycees_ips.groupby("secteur").agg(
+    nb_lycees=("secteur", "size"),
+    tx_mentions_moyen=("taux_men_total", "mean"),
+    ips_moyen=("ips_voie_gt", "mean"),
+    va_ajoute=("va_men_total", "mean"),
+)
+print(resultats)
