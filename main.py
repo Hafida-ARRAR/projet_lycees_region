@@ -84,29 +84,83 @@ print(lycees_ips_na.shape)
 # Par tranche d'IPS : taux de mentions moyen de chaque secteur, avec l'effectif de chaque barre
 
 
-resultats = lycees_ips_na.groupby("secteur").agg(
-    nb_lycees=("secteur", "size"),
-    tx_mentions_moyen=("taux_men_total", "mean"),
-    ips_moyen=("ips_voie_gt", "mean"),
-    va_ajoute=("va_men_total", "mean"),
+resultats = (
+    lycees_ips_na.groupby("secteur")
+    .agg(
+        nb_lycees=("secteur", "size"),
+        tx_mentions_moyen=("taux_men_total", "mean"),
+        ips_moyen=("ips_voie_gt", "mean"),
+        va_ajoute=("va_men_total", "mean"),
+    )
+    .round(2)
 )
-print(resultats)
 
+print(resultats)
 
 # Corrélation entre l'IPS et le taux de mentions
 
-lycees_ips_cor = round(
-    lycees_ips_na["ips_voie_gt"].corr(lycees_ips_na["taux_men_total"]), 2
-)
+lycees_ips_cor = lycees_ips_na["ips_voie_gt"].corr(lycees_ips_na["taux_men_total"])
 
-print(f"Corrélation entre l'IPS et le taux de mentions : {lycees_ips_cor}")
+print(f"Corrélation entre l'IPS et le taux de mentions : {round(lycees_ips_cor, 2)}")
 
 # Nuage de points : IPS et taux de mentions, une couleur par secteur
 
 public = lycees_ips_na[lycees_ips_na["secteur"] == "public"]
 prive = lycees_ips_na[lycees_ips_na["secteur"] == "privé sous contrat"]
 
+plt.scatter(
+    public["ips_voie_gt"],
+    public["taux_men_total"],
+    color="red",
+    label="Lycées publics",
+)
 
-plt.scatter(prive["ips_voie_gt"], prive["taux_men_total"])
-plt.scatter(prive["ips_voie_gt"], prive["taux_men_total"])
+plt.scatter(
+    prive["ips_voie_gt"],
+    prive["taux_men_total"],
+    color="green",
+    label="Lycée privés sous contrat",
+)
+
+plt.xlabel("IPS voie générale et technologique")
+plt.ylabel("Taux de mentions (%)")
+plt.title(
+    "IPS et taux de mentions des lycées publics & privées de la Nouvelle-Aquitaine"
+)
+plt.legend()
 plt.show()
+# plt.savefig("figures/NA_PS et taux de mentions.png")
+
+
+# Création des tranches d'IPS
+
+tranches = []
+
+for ips in lycees_ips_na["ips_voie_gt"]:
+    if ips < 110:
+        tranches.append("moins de 110")
+
+    elif ips < 125:
+        tranches.append("110 à 125")
+
+    elif ips < 140:
+        tranches.append("125 à 140")
+
+    else:
+        tranches.append("plus de 140")
+
+lycees_ips_na["tranche_ips"] = tranches
+
+# Taux de mentions moyen et nbre etablissement
+
+tx_mentions_moy_nbre_lycees = (
+    lycees_ips_na.groupby(["tranche_ips", "secteur"])
+    .agg(taux_mentions_moyen=("taux_men_total", "mean"), nbre_lycees=("uai", "size"))
+    .round(2)
+    .reset_index()
+)
+
+print(tx_mentions_moy_nbre_lycees)
+
+
+# graphe
