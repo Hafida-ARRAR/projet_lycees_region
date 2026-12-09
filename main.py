@@ -107,7 +107,6 @@ public = lycees_ips_na[lycees_ips_na["secteur"] == "public"]
 prive = lycees_ips_na[lycees_ips_na["secteur"] == "privé sous contrat"]
 
 
-plt_nuage = plt.scatter(prive["ips_voie_gt"], prive["taux_men_total"])
-plt.show()
-plt_nuage1 = plt.scatter(prive["ips_voie_gt"], prive["taux_men_total"])
+plt.scatter(prive["ips_voie_gt"], prive["taux_men_total"])
+plt.scatter(prive["ips_voie_gt"], prive["taux_men_total"])
 plt.show()
