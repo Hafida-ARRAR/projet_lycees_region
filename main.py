@@ -70,9 +70,9 @@ print(ips_nouvelle_aquitaine.shape)
 
 # MERGE
 
-lycees_ips = pd.merge(lycees_nouvelle_aquitaine, ips_nouvelle_aquitaine, on="uai")
+lycees_ips_na = pd.merge(lycees_nouvelle_aquitaine, ips_nouvelle_aquitaine, on="uai")
 print("MERGE LYCEE ET IPS")
-print(lycees_ips.shape)
+print(lycees_ips_na.shape)
 
 # CALCULS
 
@@ -82,19 +82,20 @@ print(lycees_ips.shape)
 # Nuage de points : IPS et taux de mentions, une couleur par secteur
 # Par tranche d'IPS : taux de mentions moyen de chaque secteur, avec l'effectif de chaque barre
 
-par_secteur = lycees_ips["secteur"].value_counts()
 
-print(par_secteur)
-
-moyenne_ips = lycees_ips["ips_voie_gt"].mean()
-
-print(moyenne_ips)
-
-
-resultats = lycees_ips.groupby("secteur").agg(
+resultats = lycees_ips_na.groupby("secteur").agg(
     nb_lycees=("secteur", "size"),
     tx_mentions_moyen=("taux_men_total", "mean"),
     ips_moyen=("ips_voie_gt", "mean"),
     va_ajoute=("va_men_total", "mean"),
 )
 print(resultats)
+
+
+# Corrélation entre l'IPS et le taux de mentions
+
+lycees_ips_cor = round(
+    lycees_ips_na["ips_voie_gt"].corr(lycees_ips_na["taux_men_total"]), 2
+)
+
+print(f"Corrélation entre l'IPS et le taux de mentions : {lycees_ips_cor}")
