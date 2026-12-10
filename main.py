@@ -67,13 +67,15 @@ print("\n")
 
 # filtre region NOUVELLE AQUITAINE
 
-ips_nouvelle_aquitaine = ips[ips["code_region_insee"] == 75]
+rentree = "2024-2025"
+ips_nouvelle_aquitaine = ips[ips["code_region_insee"] == region]
 print("✳️ IPS Code région étudié ", region)
 print(ips_nouvelle_aquitaine.shape)
 print("\n")
+
 # filtre rentrée scolaire 2024-2025
 ips_nouvelle_aquitaine = ips_nouvelle_aquitaine[
-    ips_nouvelle_aquitaine["rentree_scolaire"] == "2024-2025"
+    ips_nouvelle_aquitaine["rentree_scolaire"] == rentree
 ]
 print("✳️ IPS année étudiée pour la région séléctionnée : ", annee)
 print(ips_nouvelle_aquitaine.shape)
@@ -115,25 +117,36 @@ print(ips_nouvelle_aquitaine.shape)
 print("\n")
 
 ##########################################
+
 # Vérifier les UAI présents dans chaque fichier nettoyé
 uai_ips = set(ips_nouvelle_aquitaine["uai"])
 uai_resultats = set(resultats_nouvelle_aquitaine["uai"])
 
-# Lycées présents dans resultats mais absents dans IPS
+print("✳️Lycées présents dans resultats mais absents dans IPS")
+print("\n")
 manquants_resultats = uai_resultats - uai_ips
 
 print("Nombre de lycées manquants :", len(manquants_resultats))
-
+print("\n")
 # Affichage détaillé
+
 if manquants_resultats:
-    print("\nLycées présents dans resultats mais absents dans IPS :")
-
-    resultats_manquants = ips[ips["uai"].isin(manquants_resultats)][
-        ["uai", "nom_de_l_etablissement"]
+    ips_region_annee = ips[
+        (ips["code_region_insee"] == region) & (ips["rentree_scolaire"] == rentree)
     ]
+    print("\nLycées présents dans resultats mais absents dans IPS :")
+    resultats_manquants = ips_region_annee[
+        ips_region_annee["uai"].isin(manquants_resultats)
+    ][["uai", "nom_de_l_etablissement"]]
 
-    print(resultats_manquants.to_string(index=False))
-##########################################
+    print("\n")
+    print(
+        resultats_manquants.to_string(
+            index=False,
+            header=False,
+        ),
+    )
+################################################
 
 # MERGE resultats et IPS
 
@@ -141,6 +154,7 @@ resultats_ips_na = pd.merge(
     resultats_nouvelle_aquitaine, ips_nouvelle_aquitaine, on="uai"
 )
 print("✳️ Fusion des fichiers resultats ET IPS nettoyés")
+print("\n")
 print(resultats_ips_na.shape)
 print("\n")
 
@@ -281,10 +295,11 @@ moyennes = resultats_ips_na.groupby(["tranche", "secteur"], observed=False)[
 ].mean()
 
 tableau = moyennes.unstack()
+print("\n")
 print("✳️ Taux de mentions moyen par tranche d'IPS et par secteur")
 print(tableau.round(1))
 print(resultats_ips_na.groupby(["tranche", "secteur"], observed=False).size().unstack())
-
+print("\n")
 tableau.plot(kind="bar", color=[couleurs[s] for s in tableau.columns])
 plt.xlabel("Tranche d'IPS")
 plt.ylabel("Taux de mentions moyen, en %")
