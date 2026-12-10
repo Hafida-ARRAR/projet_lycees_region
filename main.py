@@ -15,29 +15,31 @@ ips = pd.read_csv("data/fr-en-ips-lycees-ap2023.csv", sep=";", dtype={"uai": str
 
 # FILTRES
 
-print("LYCEE DEPART")
-print(lycees.shape)
-print("\n")
 # filtre region NOUVELLE AQUITAINE
-lycees_nouvelle_aquitaine = lycees[lycees["code_region"] == 75]
-print("LYCEE REGION")
+region = 75
+lycees_nouvelle_aquitaine = lycees[lycees["code_region"] == region]
+print(f"✳️ LYCEES - NOMBRE DE LIGNES/COLONNES pour le code région : {region}")
 print(lycees_nouvelle_aquitaine.shape)
 print("\n")
 # filtre année 2025
+annee = 2025
 lycees_nouvelle_aquitaine = lycees_nouvelle_aquitaine[
-    lycees_nouvelle_aquitaine["annee"] == 2025
+    lycees_nouvelle_aquitaine["annee"] == annee
 ]
-print("LYCEE ANNEE")
+print(
+    f"✳️ LYCEES - NOMBRE DE LIGNES/COLONNES pour le code région : {region} et l'année {annee}"
+)
 print(lycees_nouvelle_aquitaine.shape)
 print("\n")
 # identifier les lignes sans valeur ajouté
 
-print("Absence valeur ajouté")
+
 lycees_supprimes = lycees_nouvelle_aquitaine[
     lycees_nouvelle_aquitaine["va_men_total"].isna()
 ]
+print("✳️ Absence valeur ajouté 'va_men_total' dans le fichier 'lycees'")
 print("\n")
-print(f"Nombre de lycées dont la valeur ajouté est absente: {len(lycees_supprimes)} ")
+print(f"✳️ Nombre de lycées dont la valeur ajouté est absente: {len(lycees_supprimes)} ")
 print("Ces lycées seront écartés de l'étude.")
 print("\n")
 print(
@@ -55,26 +57,22 @@ lycees_nouvelle_aquitaine = lycees_nouvelle_aquitaine[
 # Lycées supprimés par le dropna
 
 lycees_nouvelle_aquitaine = lycees_nouvelle_aquitaine.dropna(subset=["va_men_total"])
-print("LYCEE SANS LES VIDES")
+print("✳️ Nettoyage de 'lycees")
 print(lycees_nouvelle_aquitaine.shape)
 print("\n")
 # IPS
 
-# FILTRES
-print("IPS DEPART")
-print(ips.shape)
-print("\n")
 # filtre region NOUVELLE AQUITAINE
 
 ips_nouvelle_aquitaine = ips[ips["code_region_insee"] == 75]
-print("IPS REGION")
+print("✳️ IPS Code région étudié ", region)
 print(ips_nouvelle_aquitaine.shape)
 print("\n")
 # filtre rentrée scolaire 2024-2025
 ips_nouvelle_aquitaine = ips_nouvelle_aquitaine[
     ips_nouvelle_aquitaine["rentree_scolaire"] == "2024-2025"
 ]
-print("IPS ANNEE")
+print("✳️ IPS année étudiée pour la région séléctionnée : ", annee)
 print(ips_nouvelle_aquitaine.shape)
 print("\n")
 
@@ -82,8 +80,7 @@ print("\n")
 
 ips_absents = ips_nouvelle_aquitaine[ips_nouvelle_aquitaine["ips_voie_gt"].isna()]
 
-print("LYCEES  SANS IPS")
-print(f"Lycées sans IPS : {len(ips_absents)}")
+print(f"✳️ Lycées sans IPS : {len(ips_absents)}")
 print("Ces lycées seront écartés de l'étude.")
 
 print(
@@ -107,7 +104,7 @@ print(ips_absents.groupby(["type_de_lycee"]).size().reset_index(name="nombre"))
 # choix des colonnes
 ips_nouvelle_aquitaine = ips_nouvelle_aquitaine[["uai", "ips_voie_gt"]]
 
-print("IPS SANS LES VIDES")
+print("✳️ Fichier IPS nettoyé")
 print("\n")
 # retrait des valeurs nulles
 ips_nouvelle_aquitaine = ips_nouvelle_aquitaine.dropna(subset=["ips_voie_gt"])
@@ -116,7 +113,7 @@ print("\n")
 # MERGE
 
 lycees_ips_na = pd.merge(lycees_nouvelle_aquitaine, ips_nouvelle_aquitaine, on="uai")
-print("MERGE LYCEE ET IPS")
+print("✳️ Fusion des fichiers LYCEES ET IPS nettoyés")
 print(lycees_ips_na.shape)
 print("\n")
 
@@ -128,6 +125,9 @@ print("\n")
 # Nuage de points : IPS et taux de mentions, une couleur par secteur
 # Par tranche d'IPS : taux de mentions moyen de chaque secteur, avec l'effectif de chaque barre
 
+print(
+    "✳️ Tableau par secteur du nombre de lycées, la moyenne du tx_mention, IPS moyen et va moyenne."
+)
 
 par_secteur = (
     lycees_ips_na.groupby("secteur")
@@ -146,7 +146,7 @@ print("\n")
 
 lycees_ips_cor = lycees_ips_na["ips_voie_gt"].corr(lycees_ips_na["taux_men_total"])
 
-print(f"Corrélation entre l'IPS et le taux de mentions : {round(lycees_ips_cor, 2)}")
+print(f"✳️ Corrélation entre l'IPS et le taux de mentions : {round(lycees_ips_cor, 2)}")
 print("\n")
 
 
@@ -250,7 +250,7 @@ moyennes = lycees_ips_na.groupby(["tranche", "secteur"], observed=False)[
 ].mean()
 
 tableau = moyennes.unstack()
-
+print("✳️ Taux de mentions moyen par tranche d'IPS et par secteur")
 print(tableau.round(1))
 print(lycees_ips_na.groupby(["tranche", "secteur"], observed=False).size().unstack())
 
