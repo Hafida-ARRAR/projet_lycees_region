@@ -111,8 +111,6 @@ Après la fusion des deux jeux de données sur le code UAI :
 |----------|----------:|
 | Nombre de lycées étudiés | 180 |
 
-
-
 ## fichiers à copier dans le dossier **'data'** :
 
 **Source "lycees" :**
@@ -137,11 +135,11 @@ uv venv
 uv pip install -r requirements.txt
 ```
 
-## puis lancer le script dans le terminal de VS Code	
+## Exécuter le script dans le terminal de VS Code	
 ```
 uv run python main.py
 ```
-## Résultat :
+## Résultats :
 
 ### Résultats par secteur
 
@@ -150,12 +148,7 @@ uv run python main.py
 | Privé sous contrat | 46 | 73,65 | 129,19 | 0,65 |
 | Public | 134 | 60,97 | 114,51 | -3,19 |
 
-### Analyse
-
-**Les lycées privés sous contrat*** présentent 
-- un IPS moyen de  **129,19** contre **114,51** pour **les lycées publics**.
-- un taux de mentions moyen de **73,65 %** contre **60,97 %** pour **les lycées publics**.
-- une valeur ajoutée légèrement positive de **+0,65** contre une valeur ajoutée négative de **-3,19** pour **les lycées publics**.
+*IPS moyen : pour les lycées privés sous contrat 129,19 et 114,51 pour les lycées publics*
 
 ### Corrélation entre IPS et taux de mentions
 
@@ -163,7 +156,7 @@ uv run python main.py
 |----------|----------:|
 | Corrélation IPS / taux de mentions | 0,65 |
 
-Cette corrélation positive de **0,65** permet de penser que les lycées ayant un IPS élevé obtiennent généralement un taux de mentions plus élevé.
+*Cette corrélation positive de **0,65** permet de penser que les lycées ayant un IPS élevé obtiennent généralement un taux de mentions plus élevé.*
 
 ### Taux de mentions moyen selon la tranche d'IPS
 
@@ -174,6 +167,9 @@ Cette corrélation positive de **0,65** permet de penser que les lycées ayant u
 | 125 à 140 | 74,7 | 65,7 |
 | Plus de 140 | 87,3 | 81,0 |
 
+
+*Les lycées privés sous contrat obtiennent des résultats supérieurs dans les tranches 110 à 125 et 125 à 140.*
+
 ### Effectifs par tranche d'IPS
 
 | Tranche d'IPS | Privé sous contrat | Public |
@@ -182,6 +178,9 @@ Cette corrélation positive de **0,65** permet de penser que les lycées ayant u
 | 110 à 125 | 12 | 81 |
 | 125 à 140 | 31 | 11 |
 | Plus de 140 | 3 | 1 |
+
+*les nombres de lycées sont très différents entre les secteurs. Dans la tranche supérieure à 140 la comparaison repose*
+*sur seulement 3 lycées privés et 1 lycée public.*
 
 ### Figures
 
@@ -195,6 +194,11 @@ Cette corrélation positive de **0,65** permet de penser que les lycées ayant u
 ![tranches](figures/tranches-ips.png "Taux de mentions moyen par tranche d'IPS")
 
 ## Conclusion
+
+**Les lycées privés sous contrat*** présentent 
+- un IPS moyen de  **129,19** contre **114,51** pour **les lycées publics**.
+- un taux de mentions moyen de **73,65 %** contre **60,97 %** pour **les lycées publics**.
+- une valeur ajoutée légèrement positive de **+0,65** contre une valeur ajoutée négative de **-3,19** pour **les lycées publics**.
 
 **Les lycées privés sous contrat** semblent obtenir de meilleurs résultats que les **lycées publics** en **2025**. 
 Toutefois, les écarts observés reposent parfois sur un faible nombre de lycées et doivent donc être interprétés avec prudence.
