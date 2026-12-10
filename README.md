@@ -116,7 +116,7 @@ Après la fusion des deux jeux de données sur le code uai :
 
 **Lycées présents dans resultats mais absents dans IPS** :
 
-0332346W LYCEE POLYVALENT PHILIPPE COUSTEAU (A ABSORBE L'UAI 0332835C EN 2025)
+> 0332346W LYCEE POLYVALENT PHILIPPE COUSTEAU (A ABSORBE L'UAI 0332835C EN 2025)
 
 
 ## fichiers à copier dans le dossier **'data'** :
