@@ -148,34 +148,58 @@ lycees_ips_cor = lycees_ips_na["ips_voie_gt"].corr(lycees_ips_na["taux_men_total
 
 print(f"Corrélation entre l'IPS et le taux de mentions : {round(lycees_ips_cor, 2)}")
 print("\n")
+
+
 # Nuage de points : IPS et taux de mentions, une couleur par secteur
+# code Hafida
 
-public = lycees_ips_na[lycees_ips_na["secteur"] == "public"]
-prive = lycees_ips_na[lycees_ips_na["secteur"] == "privé sous contrat"]
+# public = lycees_ips_na[lycees_ips_na["secteur"] == "public"]
+# prive = lycees_ips_na[lycees_ips_na["secteur"] == "privé sous contrat"]
 
-plt.scatter(
-    public["ips_voie_gt"],
-    public["taux_men_total"],
-    color="red",
-    label="Lycées publics",
-)
+# plt.scatter(
+#     public["ips_voie_gt"],
+#     public["taux_men_total"],
+#     color="red",
+#     label="Lycées publics",
+# )
 
-plt.scatter(
-    prive["ips_voie_gt"],
-    prive["taux_men_total"],
-    color="green",
-    label="Lycée privés sous contrat",
-)
+# plt.scatter(
+#     prive["ips_voie_gt"],
+#     prive["taux_men_total"],
+#     color="green",
+#     label="Lycée privés sous contrat",
+# )
 
-plt.xlabel("IPS voie générale et technologique")
-plt.ylabel("Taux de mentions (%)")
-plt.title(
-    "IPS et taux de mentions des lycées publics & privées de la Nouvelle-Aquitaine"
-)
+# plt.xlabel("IPS voie générale et technologique")
+# plt.ylabel("Taux de mentions, en %")
+# plt.title(
+#     "IPS et taux de mentions des lycées publics & privées de la Nouvelle-Aquitaine"
+# )
+# plt.legend()
+# plt.savefig("figures/NA_nuage_IPS_et_mentions.png")
+
+###############################################
+# Code donné par Sélim en cours
+# Une couleur par secteur, la même dans les deux graphes
+couleurs = {"public": "tab:red", "privé sous contrat": "tab:green"}
+
+# 1. Nuage de points : une couleur par secteur
+for secteur in ["public", "privé sous contrat"]:
+    groupe = lycees_ips_na[lycees_ips_na["secteur"] == secteur]
+    plt.scatter(
+        groupe["ips_voie_gt"],
+        groupe["taux_men_total"],
+        label=secteur,
+        color=couleurs[secteur],
+    )
+
+plt.xlabel("IPS de la voie générale et technologique")
+plt.ylabel("Taux de mentions, en %")
+plt.title("IPS et taux de mentions des lycées")
 plt.legend()
-# plt.show()
-plt.savefig("figures/NA_PS et taux de mentions.png")
-
+plt.savefig("figures/nuage-ips-mentions.png")
+plt.show()
+###############################################
 
 # Création des tranches d'IPS
 
