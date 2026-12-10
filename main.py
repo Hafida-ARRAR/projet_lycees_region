@@ -199,37 +199,65 @@ plt.title("IPS et taux de mentions des lycées")
 plt.legend()
 plt.savefig("figures/nuage-ips-mentions.png")
 plt.show()
-###############################################
 
-# Création des tranches d'IPS
 
-tranches = []
+# # Code Hafi
 
-for ips in lycees_ips_na["ips_voie_gt"]:
-    if ips < 110:
-        tranches.append("moins de 110")
+# # Création des tranches d'IPS
 
-    elif ips < 125:
-        tranches.append("110 à 125")
+# tranches = []
 
-    elif ips < 140:
-        tranches.append("125 à 140")
+# for ips in lycees_ips_na["ips_voie_gt"]:
+#     if ips < 110:
+#         tranches.append("moins de 110")
 
-    else:
-        tranches.append("plus de 140")
+#     elif ips < 125:
+#         tranches.append("110 à 125")
 
-lycees_ips_na["tranche_ips"] = tranches
+#     elif ips < 140:
+#         tranches.append("125 à 140")
 
-# Taux de mentions moyen et nbre etablissement
+#     else:
+#         tranches.append("plus de 140")
 
-tx_mentions_moy_nbre_lycees = (
-    lycees_ips_na.groupby(["tranche_ips", "secteur"])
-    .agg(taux_mentions_moyen=("taux_men_total", "mean"), nbre_lycees=("uai", "size"))
-    .round(2)
-    .reset_index()
+# lycees_ips_na["tranche_ips"] = tranches
+
+# # Taux de mentions moyen et nbre etablissement
+
+# tx_mentions_moy_nbre_lycees = (
+#     lycees_ips_na.groupby(["tranche_ips", "secteur"])
+#     .agg(taux_mentions_moyen=("taux_men_total", "mean"), nbre_lycees=("uai", "size"))
+#     .round(2)
+#     .reset_index()
+# )
+
+# print(tx_mentions_moy_nbre_lycees)
+# print("\n")
+
+# Code Sélim
+
+# 2. Taux de mentions moyen par tranche d'IPS et par secteur
+
+bornes = [0, 110, 125, 140, 200]
+noms = ["moins de 110", "110 à 125", "125 à 140", "plus de 140"]
+
+lycees_ips_na["tranche"] = pd.cut(
+    lycees_ips_na["ips_voie_gt"], bins=bornes, labels=noms
 )
 
-print(tx_mentions_moy_nbre_lycees)
-print("\n")
+moyennes = lycees_ips_na.groupby(["tranche", "secteur"], observed=False)[
+    "taux_men_total"
+].mean()
 
-# graphe
+tableau = moyennes.unstack()
+
+print(tableau.round(1))
+print(lycees_ips_na.groupby(["tranche", "secteur"], observed=False).size().unstack())
+
+tableau.plot(kind="bar", color=[couleurs[s] for s in tableau.columns])
+plt.xlabel("Tranche d'IPS")
+plt.ylabel("Taux de mentions moyen, en %")
+plt.title("Taux de mentions moyen par tranche d'IPS")
+plt.xticks(rotation=0)
+plt.savefig("figures/tranches-ips.png")
+plt.show()

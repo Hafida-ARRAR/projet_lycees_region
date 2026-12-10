@@ -1,19 +1,17 @@
 # Projet IPS:	
 
-**Dans la région Nouvelle Aquitaine, les lycées privés font-ils mieux que les lycées publics en 2025 ?**
+**Dans la région Nouvelle Aquitaine, les lycées privés sous contrat font-ils mieux que les lycées publics en 2025 ?**
 
-**De quels lycées parle-t-on ?**
+Dans cette études, nous allons parler de 180 lycées généraux et technologiques de la Nouvelle-Aquitaine, bac 2025 
+repartis en :
+- 46 lycées privés sous contrat et,
+-  134 lycées publics
 
-Les 180 lycées généraux et technologiques de la Nouvelle-Aquitaine, bac 2025 : 46 privés sous contrat, 134 publics
+Pour évaluer le **"mieux"**, on étudie le taux aux de réussite au bac, le taux de mentions ou la valeur ajoutée (écart entre le résultat observé et le résultat attendu compte tenu des élèves accueillis)
 
-**Mieux en quoi ?**
-
-Taux de réussite au bac, taux de mentions ou valeur ajoutée (écart entre le résultat observé et le résultat attendu compte tenu des élèves accueillis)
-
-L'exemple suit le taux de mentions
-À élèves comparables ?
-
-**IPS moyen**: **129.19**  dans les **lycées privés sous contrat**, **114.51** dans les **lycées public**
+| De quels lycées ? | Mieux en quoi ? | À élèves comparables ? |
+|-------------------|-----------------|-------------------------|
+| 180 lycées généraux et technologiques de Nouvelle-Aquitaine, bac 2025 | Réussite, mentions ou valeur ajoutée | IPS moyen : 129,19 et 114,51 |
 
 
 ## Les données 
@@ -25,15 +23,98 @@ L'exemple suit le taux de mentions
 
 > Licence Ouverte 2.0
 
-## Précision (filtres sur les données, colonnes retenues, valeurs exclues)
+## Préparation des données (filtres sur les données, colonnes retenues, valeurs exclues)
 
-- Résultats : **session 2025**
+- Lycées : **session 2025**
 - IPS : **rentrée 2024-2025**
 - Région : **Nouvelle-Aquitaine** `code_region` (75) / `code_region_insee` (75)
 - Valeur ajoutée (IVAL) : [Guide méthodologique IVAL 2025](https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-indicateurs-de-resultat-des-lycees-gt_v2/attachments/guide_methodologique_ival_2025pdf)
 
-fichiers à copier dans le dossier **'data'** :
------------------------------------------
+### Valeurs exclues
+
+certains lycées ne disposent pas d'une valeur ajoutée (`va_men_total`). Pour cette études, ces lycés ont été exclus.
+
+### Nombre de lycées exclus
+
+- Nombre total de lycées après filtrage : **188**
+- Lycées sans valeur ajoutée : **7**
+- Lycées conservés : **181**
+
+### Répartition des lycées exclus par secteur
+
+| Secteur | Nombre |
+|----------|----------:|
+| Privé sous contrat | 6 |
+| Public | 1 |
+| **Total** | **7** |
+
+### Lycées exclus
+
+| Secteur | UAI | Commune |
+|----------|----------|----------|
+| Privé sous contrat | 0190056H | Argentat-sur-Dordogne |
+| Privé sous contrat | 0190083M | Brive-la-Gaillarde |
+| Privé sous contrat | 0331590Z | Bordeaux |
+| Privé sous contrat | 0640126P | Oloron-Sainte-Marie |
+| Privé sous contrat | 0333307R | Pauillac |
+| Public | 0861408N | Poitiers |
+| Privé sous contrat | 0640127R | Orthez |
+
+
+### Données exclues : IPS manquant
+
+Pour l'étude, seul l'IPS de la voie générale et technologique (`ips_voie_gt`) est utilisé. Les établissements sans IPS ont été retirés.
+
+### Nombre de lycées exclus (IPS manquant)
+
+- Nombre de lycées après filtrage région et année : **331**
+- Lycées sans IPS : **135**
+- Lycées conservés : **196**
+
+### Répartition par secteur
+
+| Secteur | Nombre |
+|----------|----------:|
+| Public | 102 |
+| Privé sous contrat | 33 |
+| **Total** | **135** |
+
+### Répartition par type de lycée 
+
+*LP : Lycée professionnel, LPO : Lycées polyvalent, LEGT : Lycée générale*
+
+| Type de lycée | Nombre |
+|----------|----------:|
+| LP | 128 |
+| LPO | 5 |
+| LEGT | 2 |
+| **Total** | **135** |
+
+### Répartition par secteur et par type de lycée
+
+| Secteur | Type | Nombre |
+|----------|----------|----------:|
+| Public | LP | 100 |
+| Public | LPO | 2 |
+| Privé sous contrat | LP | 28 |
+| Privé sous contrat | LPO | 3 |
+| Privé sous contrat | LEGT | 2 |
+
+*La quasi-totalité des lycées exclus sont des **lycées professionnels***
+*L'étude porte sur la voie voie générale et technologique par conséquence il n'y a pas d'incidence sur l'étude.*
+
+## Fusion des données
+
+Après la fusion des deux jeux de données sur le code UAI :
+
+| Indicateur | Valeur |
+|----------|----------:|
+| Nombre de lycées étudiés | 180 |
+
+
+
+## fichiers à copier dans le dossier **'data'** :
+
 **Source "lycees" :**
 
 > fr-en-indicateurs-de-resultat-des-lycees-gt_v2
@@ -62,32 +143,59 @@ uv run python main.py
 ```
 ## Résultat :
 
-LYCEE REGION
-(2607, 88)
-LYCEE ANNEE
-(188, 88)
-LYCEE SANS LES VIDES
-(181, 4)
-IPS DEPART
-(10905, 48)
-IPS REGION
-(989, 48)
-IPS ANNEE
-(331, 48)
-IPS SANS LES VIDES
-(196, 2)
-MERGE LYCEE ET IPS
-(180, 5)
-                    nb_lycees  tx_mentions_moyen  ips_moyen  va_ajoute
-secteur
-privé sous contrat         46              73.65     129.19       0.65
-public                    134              60.97     114.51      -3.19
-Corrélation entre l'IPS et le taux de mentions : 0.65
-    tranche_ips             secteur  taux_mentions_moyen  nbre_lycees
-0     110 à 125  privé sous contrat                67.58           12
-1     110 à 125              public                63.20           80
-2     125 à 140  privé sous contrat                74.68           31
-3     125 à 140              public                66.25           12
-4  moins de 110              public                54.59           41
-5   plus de 140  privé sous contrat                87.33            3
-6   plus de 140              public                81.00            1
+### Résultats par secteur
+
+| Secteur | Nombre de lycées | Taux moyen de mentions (%) | IPS moyen | Valeur ajoutée moyenne |
+|----------|----------:|----------:|----------:|----------:|
+| Privé sous contrat | 46 | 73,65 | 129,19 | 0,65 |
+| Public | 134 | 60,97 | 114,51 | -3,19 |
+
+### Analyse
+
+**Les lycées privés sous contrat*** présentent 
+- un IPS moyen de  **129,19** contre **114,51** pour **les lycées publics**.
+- un taux de mentions moyen de **73,65 %** contre **60,97 %** pour **les lycées publics**.
+- une valeur ajoutée légèrement positive de **+0,65** contre une valeur ajoutée négative de **-3,19** pour **les lycées publics**.
+
+### Corrélation entre IPS et taux de mentions
+
+| Indicateur | Valeur |
+|----------|----------:|
+| Corrélation IPS / taux de mentions | 0,65 |
+
+Cette corrélation positive de **0,65** permet de penser que les lycées ayant un IPS élevé obtiennent généralement un taux de mentions plus élevé.
+
+### Taux de mentions moyen selon la tranche d'IPS
+
+| Tranche d'IPS | Privé sous contrat | Public |
+|----------|----------:|----------:|
+| Moins de 110 | - | 54,6 |
+| 110 à 125 | 67,6 | 63,3 |
+| 125 à 140 | 74,7 | 65,7 |
+| Plus de 140 | 87,3 | 81,0 |
+
+### Effectifs par tranche d'IPS
+
+| Tranche d'IPS | Privé sous contrat | Public |
+|----------|----------:|----------:|
+| Moins de 110 | 0 | 41 |
+| 110 à 125 | 12 | 81 |
+| 125 à 140 | 31 | 11 |
+| Plus de 140 | 3 | 1 |
+
+### Figures
+
+> nuage-ips-mentions.png
+
+![tranches](figures/nuage-ips-mentions.png " IPS et taux de mentions, une couleur par secteur")
+
+
+> tranches-ips.png
+
+![tranches](figures/tranches-ips.png "Taux de mentions moyen par tranche d'IPS")
+
+## Conclusion
+
+**Les lycées privés sous contrat** semblent obtenir de meilleurs résultats que les **lycées publics** en **2025**. 
+Toutefois, les écarts observés reposent parfois sur un faible nombre de lycées et doivent donc être interprétés avec prudence.
+
