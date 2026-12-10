@@ -25,7 +25,7 @@ Pour évaluer le **"mieux"**, on étudie le taux aux de réussite au bac, le tau
 
 ## Préparation des données (filtres sur les données, colonnes retenues, valeurs exclues)
 
-- Lycées : **session 2025**
+- resultats : **session 2025**
 - IPS : **rentrée 2024-2025**
 - Région : **Nouvelle-Aquitaine** `code_region` (75) / `code_region_insee` (75)
 - Valeur ajoutée (IVAL) : [Guide méthodologique IVAL 2025](https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-indicateurs-de-resultat-des-lycees-gt_v2/attachments/guide_methodologique_ival_2025pdf)
@@ -50,7 +50,7 @@ certains lycées ne disposent pas d'une valeur ajoutée (`va_men_total`). Pour c
 
 ### Lycées exclus
 
-| Secteur | UAI | Commune |
+| Secteur | uai | Commune |
 |----------|----------|----------|
 | Privé sous contrat | 0190056H | Argentat-sur-Dordogne |
 | Privé sous contrat | 0190083M | Brive-la-Gaillarde |
@@ -105,15 +105,23 @@ Pour l'étude, seul l'IPS de la voie générale et technologique (`ips_voie_gt`)
 
 ## Fusion des données
 
-Après la fusion des deux jeux de données sur le code UAI :
+Après la fusion des deux jeux de données sur le code uai :
 
 | Indicateur | Valeur |
 |----------|----------:|
 | Nombre de lycées étudiés | 180 |
 
+
+**Nombre de lycées manquants :** 1
+
+**Lycées présents dans resultats mais absents dans IPS** :
+
+0332346W LYCEE POLYVALENT PHILIPPE COUSTEAU (A ABSORBE L'UAI 0332835C EN 2025)
+
+
 ## fichiers à copier dans le dossier **'data'** :
 
-**Source "lycees" :**
+**Source "resultats" :**
 
 > fr-en-indicateurs-de-resultat-des-lycees-gt_v2
 - Un lycée, une session : secteur, taux de mentions, valeur ajoutée.

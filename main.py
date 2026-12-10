@@ -3,62 +3,65 @@ import pandas as pd
 
 # lire des fichiers
 
-lycees = pd.read_csv(
+resultats = pd.read_csv(
     "data/fr-en-indicateurs-de-resultat-des-lycees-gt_v2.csv",
     sep=";",
     dtype={"uai": str},
 )
 ips = pd.read_csv("data/fr-en-ips-lycees-ap2023.csv", sep=";", dtype={"uai": str})
 
-#  LYCEES
-
+#  resultats
 
 # FILTRES
 
 # filtre region NOUVELLE AQUITAINE
 region = 75
-lycees_nouvelle_aquitaine = lycees[lycees["code_region"] == region]
-print(f"✳️ LYCEES - NOMBRE DE LIGNES/COLONNES pour le code région : {region}")
-print(lycees_nouvelle_aquitaine.shape)
+resultats_nouvelle_aquitaine = resultats[resultats["code_region"] == region]
+print(f"✳️ resultats - NOMBRE DE LIGNES/COLONNES pour le code région : {region}")
+print(resultats_nouvelle_aquitaine.shape)
 print("\n")
 # filtre année 2025
 annee = 2025
-lycees_nouvelle_aquitaine = lycees_nouvelle_aquitaine[
-    lycees_nouvelle_aquitaine["annee"] == annee
+resultats_nouvelle_aquitaine = resultats_nouvelle_aquitaine[
+    resultats_nouvelle_aquitaine["annee"] == annee
 ]
 print(
-    f"✳️ LYCEES - NOMBRE DE LIGNES/COLONNES pour le code région : {region} et l'année {annee}"
+    f"✳️ resultats - NOMBRE DE LIGNES/COLONNES pour le code région : {region} et l'année {annee}"
 )
-print(lycees_nouvelle_aquitaine.shape)
+print(resultats_nouvelle_aquitaine.shape)
 print("\n")
 # identifier les lignes sans valeur ajouté
 
 
-lycees_supprimes = lycees_nouvelle_aquitaine[
-    lycees_nouvelle_aquitaine["va_men_total"].isna()
+resultats_supprimes = resultats_nouvelle_aquitaine[
+    resultats_nouvelle_aquitaine["va_men_total"].isna()
 ]
-print("✳️ Absence valeur ajouté 'va_men_total' dans le fichier 'lycees'")
+print("✳️ Absence valeur ajouté 'va_men_total' dans le fichier 'resultats'")
 print("\n")
-print(f"✳️ Nombre de lycées dont la valeur ajouté est absente: {len(lycees_supprimes)} ")
+print(
+    f"✳️ Nombre de lycées dont la valeur ajouté est absente: {len(resultats_supprimes)} "
+)
 print("Ces lycées seront écartés de l'étude.")
 print("\n")
 print(
-    f"{lycees_supprimes[['secteur', 'uai', 'libelle_uai', 'libelle_region', 'code_commune', 'libelle_commune']]}"
+    f"{resultats_supprimes[['secteur', 'uai', 'libelle_uai', 'libelle_region', 'code_commune', 'libelle_commune']]}"
 )
 print("\n")
-print(lycees_supprimes["secteur"].value_counts())
+print(resultats_supprimes["secteur"].value_counts())
 print("\n")
 # selection des colonnes à conserver
 
-lycees_nouvelle_aquitaine = lycees_nouvelle_aquitaine[
+resultats_nouvelle_aquitaine = resultats_nouvelle_aquitaine[
     ["uai", "secteur", "taux_men_total", "va_men_total"]
 ]
 
 # Lycées supprimés par le dropna
 
-lycees_nouvelle_aquitaine = lycees_nouvelle_aquitaine.dropna(subset=["va_men_total"])
-print("✳️ Nettoyage de 'lycees")
-print(lycees_nouvelle_aquitaine.shape)
+resultats_nouvelle_aquitaine = resultats_nouvelle_aquitaine.dropna(
+    subset=["va_men_total"]
+)
+print("✳️ Nettoyage de 'resultats")
+print(resultats_nouvelle_aquitaine.shape)
 print("\n")
 # IPS
 
@@ -110,11 +113,35 @@ print("\n")
 ips_nouvelle_aquitaine = ips_nouvelle_aquitaine.dropna(subset=["ips_voie_gt"])
 print(ips_nouvelle_aquitaine.shape)
 print("\n")
-# MERGE
 
-lycees_ips_na = pd.merge(lycees_nouvelle_aquitaine, ips_nouvelle_aquitaine, on="uai")
-print("✳️ Fusion des fichiers LYCEES ET IPS nettoyés")
-print(lycees_ips_na.shape)
+##########################################
+# Vérifier les UAI présents dans chaque fichier nettoyé
+uai_ips = set(ips_nouvelle_aquitaine["uai"])
+uai_resultats = set(resultats_nouvelle_aquitaine["uai"])
+
+# Lycées présents dans resultats mais absents dans IPS
+manquants_resultats = uai_resultats - uai_ips
+
+print("Nombre de lycées manquants :", len(manquants_resultats))
+
+# Affichage détaillé
+if manquants_resultats:
+    print("\nLycées présents dans resultats mais absents dans IPS :")
+
+    resultats_manquants = ips[ips["uai"].isin(manquants_resultats)][
+        ["uai", "nom_de_l_etablissement"]
+    ]
+
+    print(resultats_manquants.to_string(index=False))
+##########################################
+
+# MERGE resultats et IPS
+
+resultats_ips_na = pd.merge(
+    resultats_nouvelle_aquitaine, ips_nouvelle_aquitaine, on="uai"
+)
+print("✳️ Fusion des fichiers resultats ET IPS nettoyés")
+print(resultats_ips_na.shape)
 print("\n")
 
 # CALCULS
@@ -130,7 +157,7 @@ print(
 )
 
 par_secteur = (
-    lycees_ips_na.groupby("secteur")
+    resultats_ips_na.groupby("secteur")
     .agg(
         nb_lycees=("secteur", "size"),
         tx_mentions_moyen=("taux_men_total", "mean"),
@@ -144,17 +171,21 @@ print(par_secteur)
 print("\n")
 # Corrélation entre l'IPS et le taux de mentions
 
-lycees_ips_cor = lycees_ips_na["ips_voie_gt"].corr(lycees_ips_na["taux_men_total"])
+resultats_ips_cor = resultats_ips_na["ips_voie_gt"].corr(
+    resultats_ips_na["taux_men_total"]
+)
 
-print(f"✳️ Corrélation entre l'IPS et le taux de mentions : {round(lycees_ips_cor, 2)}")
+print(
+    f"✳️ Corrélation entre l'IPS et le taux de mentions : {round(resultats_ips_cor, 2)}"
+)
 print("\n")
 
 
 # Nuage de points : IPS et taux de mentions, une couleur par secteur
 # code Hafida
 
-# public = lycees_ips_na[lycees_ips_na["secteur"] == "public"]
-# prive = lycees_ips_na[lycees_ips_na["secteur"] == "privé sous contrat"]
+# public = resultats_ips_na[resultats_ips_na["secteur"] == "public"]
+# prive = resultats_ips_na[resultats_ips_na["secteur"] == "privé sous contrat"]
 
 # plt.scatter(
 #     public["ips_voie_gt"],
@@ -185,7 +216,7 @@ couleurs = {"public": "tab:red", "privé sous contrat": "tab:green"}
 
 # 1. Nuage de points : une couleur par secteur
 for secteur in ["public", "privé sous contrat"]:
-    groupe = lycees_ips_na[lycees_ips_na["secteur"] == secteur]
+    groupe = resultats_ips_na[resultats_ips_na["secteur"] == secteur]
     plt.scatter(
         groupe["ips_voie_gt"],
         groupe["taux_men_total"],
@@ -207,7 +238,7 @@ plt.show()
 
 # tranches = []
 
-# for ips in lycees_ips_na["ips_voie_gt"]:
+# for ips in resultats_ips_na["ips_voie_gt"]:
 #     if ips < 110:
 #         tranches.append("moins de 110")
 
@@ -220,18 +251,18 @@ plt.show()
 #     else:
 #         tranches.append("plus de 140")
 
-# lycees_ips_na["tranche_ips"] = tranches
+# resultats_ips_na["tranche_ips"] = tranches
 
 # # Taux de mentions moyen et nbre etablissement
 
-# tx_mentions_moy_nbre_lycees = (
-#     lycees_ips_na.groupby(["tranche_ips", "secteur"])
-#     .agg(taux_mentions_moyen=("taux_men_total", "mean"), nbre_lycees=("uai", "size"))
+# tx_mentions_moy_nbre_resultats = (
+#     resultats_ips_na.groupby(["tranche_ips", "secteur"])
+#     .agg(taux_mentions_moyen=("taux_men_total", "mean"), nbre_resultats=("uai", "size"))
 #     .round(2)
 #     .reset_index()
 # )
 
-# print(tx_mentions_moy_nbre_lycees)
+# print(tx_mentions_moy_nbre_resultats)
 # print("\n")
 
 # Code Sélim
@@ -241,18 +272,18 @@ plt.show()
 bornes = [0, 110, 125, 140, 200]
 noms = ["moins de 110", "110 à 125", "125 à 140", "plus de 140"]
 
-lycees_ips_na["tranche"] = pd.cut(
-    lycees_ips_na["ips_voie_gt"], bins=bornes, labels=noms
+resultats_ips_na["tranche"] = pd.cut(
+    resultats_ips_na["ips_voie_gt"], bins=bornes, labels=noms
 )
 
-moyennes = lycees_ips_na.groupby(["tranche", "secteur"], observed=False)[
+moyennes = resultats_ips_na.groupby(["tranche", "secteur"], observed=False)[
     "taux_men_total"
 ].mean()
 
 tableau = moyennes.unstack()
 print("✳️ Taux de mentions moyen par tranche d'IPS et par secteur")
 print(tableau.round(1))
-print(lycees_ips_na.groupby(["tranche", "secteur"], observed=False).size().unstack())
+print(resultats_ips_na.groupby(["tranche", "secteur"], observed=False).size().unstack())
 
 tableau.plot(kind="bar", color=[couleurs[s] for s in tableau.columns])
 plt.xlabel("Tranche d'IPS")
