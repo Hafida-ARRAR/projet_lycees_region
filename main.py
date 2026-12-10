@@ -17,72 +17,107 @@ ips = pd.read_csv("data/fr-en-ips-lycees-ap2023.csv", sep=";", dtype={"uai": str
 
 print("LYCEE DEPART")
 print(lycees.shape)
-
+print("\n")
 # filtre region NOUVELLE AQUITAINE
 lycees_nouvelle_aquitaine = lycees[lycees["code_region"] == 75]
 print("LYCEE REGION")
 print(lycees_nouvelle_aquitaine.shape)
-
+print("\n")
 # filtre année 2025
 lycees_nouvelle_aquitaine = lycees_nouvelle_aquitaine[
     lycees_nouvelle_aquitaine["annee"] == 2025
 ]
 print("LYCEE ANNEE")
 print(lycees_nouvelle_aquitaine.shape)
+print("\n")
+# identifier les lignes sans valeur ajouté
 
+print("Absence valeur ajouté")
+lycees_supprimes = lycees_nouvelle_aquitaine[
+    lycees_nouvelle_aquitaine["va_men_total"].isna()
+]
+print("\n")
+print(f"Nombre de lycées dont la valeur ajouté est absente: {len(lycees_supprimes)} ")
+print("Ces lycées seront écartés de l'étude.")
+print("\n")
+print(
+    f"{lycees_supprimes[['secteur', 'uai', 'libelle_uai', 'libelle_region', 'code_commune', 'libelle_commune']]}"
+)
+print("\n")
+print(lycees_supprimes["secteur"].value_counts())
+print("\n")
+# selection des colonnes à conserver
 
-# colonnes
 lycees_nouvelle_aquitaine = lycees_nouvelle_aquitaine[
     ["uai", "secteur", "taux_men_total", "va_men_total"]
 ]
 
-# NETTOYGE des valeurs nulles
-print("LYCEE A SUPPRIMER : ")
-lycees_supprimes = lycees_nouvelle_aquitaine[
-    lycees_nouvelle_aquitaine["va_men_total"].isna()
-]
-
-print(len(lycees_supprimes))
-
+# Lycées supprimés par le dropna
 
 lycees_nouvelle_aquitaine = lycees_nouvelle_aquitaine.dropna(subset=["va_men_total"])
 print("LYCEE SANS LES VIDES")
 print(lycees_nouvelle_aquitaine.shape)
-
+print("\n")
 # IPS
 
 # FILTRES
 print("IPS DEPART")
 print(ips.shape)
-
+print("\n")
 # filtre region NOUVELLE AQUITAINE
 
 ips_nouvelle_aquitaine = ips[ips["code_region_insee"] == 75]
 print("IPS REGION")
 print(ips_nouvelle_aquitaine.shape)
-
+print("\n")
 # filtre rentrée scolaire 2024-2025
 ips_nouvelle_aquitaine = ips_nouvelle_aquitaine[
     ips_nouvelle_aquitaine["rentree_scolaire"] == "2024-2025"
 ]
 print("IPS ANNEE")
 print(ips_nouvelle_aquitaine.shape)
+print("\n")
+
+# Lycée sans IPS ("ips_voie_gt" non renseigné)
+
+ips_absents = ips_nouvelle_aquitaine[ips_nouvelle_aquitaine["ips_voie_gt"].isna()]
+
+print("LYCEES  SANS IPS")
+print(f"Lycées sans IPS : {len(ips_absents)}")
+print("Ces lycées seront écartés de l'étude.")
+
+print(
+    ips_absents[
+        [
+            "uai",
+            "secteur",
+            "type_de_lycee",
+            "nom_de_la_commune",
+            "nom_de_l_etablissement",
+        ]
+    ]
+)
+
+print(
+    ips_absents.groupby(["secteur", "type_de_lycee"]).size().reset_index(name="nombre")
+)
+
 
 # choix des colonnes
 ips_nouvelle_aquitaine = ips_nouvelle_aquitaine[["uai", "ips_voie_gt"]]
 
 print("IPS SANS LES VIDES")
-
+print("\n")
 # retrait des valeurs nulles
 ips_nouvelle_aquitaine = ips_nouvelle_aquitaine.dropna(subset=["ips_voie_gt"])
 print(ips_nouvelle_aquitaine.shape)
-
+print("\n")
 # MERGE
 
 lycees_ips_na = pd.merge(lycees_nouvelle_aquitaine, ips_nouvelle_aquitaine, on="uai")
 print("MERGE LYCEE ET IPS")
 print(lycees_ips_na.shape)
-
+print("\n")
 # CALCULS
 
 # 5. Calcul et 6. Visualisation
@@ -92,7 +127,7 @@ print(lycees_ips_na.shape)
 # Par tranche d'IPS : taux de mentions moyen de chaque secteur, avec l'effectif de chaque barre
 
 
-resultats = (
+par_secteur = (
     lycees_ips_na.groupby("secteur")
     .agg(
         nb_lycees=("secteur", "size"),
@@ -103,14 +138,14 @@ resultats = (
     .round(2)
 )
 
-print(resultats)
-
+print(par_secteur)
+print("\n")
 # Corrélation entre l'IPS et le taux de mentions
 
 lycees_ips_cor = lycees_ips_na["ips_voie_gt"].corr(lycees_ips_na["taux_men_total"])
 
 print(f"Corrélation entre l'IPS et le taux de mentions : {round(lycees_ips_cor, 2)}")
-
+print("\n")
 # Nuage de points : IPS et taux de mentions, une couleur par secteur
 
 public = lycees_ips_na[lycees_ips_na["secteur"] == "public"]
@@ -136,8 +171,8 @@ plt.title(
     "IPS et taux de mentions des lycées publics & privées de la Nouvelle-Aquitaine"
 )
 plt.legend()
-plt.show()
-# plt.savefig("figures/NA_PS et taux de mentions.png")
+# plt.show()
+plt.savefig("figures/NA_PS et taux de mentions.png")
 
 
 # Création des tranches d'IPS
@@ -169,6 +204,6 @@ tx_mentions_moy_nbre_lycees = (
 )
 
 print(tx_mentions_moy_nbre_lycees)
-
+print("\n")
 
 # graphe
