@@ -102,7 +102,8 @@ print(
     ips_absents.groupby(["secteur", "type_de_lycee"]).size().reset_index(name="nombre")
 )
 
-
+print(ips_absents.groupby(["secteur"]).size().reset_index(name="nombre"))
+print(ips_absents.groupby(["type_de_lycee"]).size().reset_index(name="nombre"))
 # choix des colonnes
 ips_nouvelle_aquitaine = ips_nouvelle_aquitaine[["uai", "ips_voie_gt"]]
 
@@ -118,6 +119,7 @@ lycees_ips_na = pd.merge(lycees_nouvelle_aquitaine, ips_nouvelle_aquitaine, on="
 print("MERGE LYCEE ET IPS")
 print(lycees_ips_na.shape)
 print("\n")
+
 # CALCULS
 
 # 5. Calcul et 6. Visualisation

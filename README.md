@@ -1,45 +1,56 @@
 # Projet IPS:	
 
-Dans la région Nouvelle Aquitaine, les lycées privés font-ils mieux que les lycées publics en 2025 ?
+**Dans la région Nouvelle Aquitaine, les lycées privés font-ils mieux que les lycées publics en 2025 ?**
 
-De quels lycées parle-t-on ?
+**De quels lycées parle-t-on ?**
 
 Les 180 lycées généraux et technologiques de la Nouvelle-Aquitaine, bac 2025 : 46 privés sous contrat, 134 publics
-Mieux en quoi ?
+
+**Mieux en quoi ?**
 
 Taux de réussite au bac, taux de mentions ou valeur ajoutée (écart entre le résultat observé et le résultat attendu compte tenu des élèves accueillis)
 
 L'exemple suit le taux de mentions
 À élèves comparables ?
 
-IPS moyen : 129.19  dans les lycées privés sous contrat, 114.51 dans les lycées public
-de quels lycées parle-t-on ?
-mieux en quoi ?
-à élèves comparables ?
-Recenser les deux jeux : source, session ou rentrée, licence, date de téléchargement
-
-## Les données:
+**IPS moyen**: **129.19**  dans les **lycées privés sous contrat**, **114.51** dans les **lycées public**
 
 
+## Les données 
 
-> DEPP, data.education.gouv.fr
+> DEPP
+> data.education.gouv.fr:
 
-la licence :
+## la licence :
 
 > Licence Ouverte 2.0
 
+## Précision (filtres sur les données, colonnes retenues, valeurs exclues)
 
-fichier à copier dans le dossier 'data' :
+- Résultats : **session 2025**
+- IPS : **rentrée 2024-2025**
+- Région : **Nouvelle-Aquitaine** `code_region` (75) / `code_region_insee` (75)
+- Valeur ajoutée (IVAL) : [Guide méthodologique IVAL 2025](https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-indicateurs-de-resultat-des-lycees-gt_v2/attachments/guide_methodologique_ival_2025pdf)
+
+fichiers à copier dans le dossier **'data'** :
 -----------------------------------------
+**Source "lycees" :**
 
-> 
+> fr-en-indicateurs-de-resultat-des-lycees-gt_v2
+- Un lycée, une session : secteur, taux de mentions, valeur ajoutée.
+- [Page](https://data.education.gouv.fr/explore/dataset/fr-en-indicateurs-de-resultat-des-lycees-gt_v2/)
+- [CSV](https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-indicateurs-de-resultat-des-lycees-gt_v2/exports/csv?delimiter=%3B)
 
-> 
+**Source "IPS" :**
+
+> fr-en-ips-lycees-ap2023
+- Un lycée, une rentrée scolaire : IPS de la voie générale et technologique.
+- [Page](https://data.education.gouv.fr/explore/dataset/fr-en-ips-lycees-ap2023/)
+- [CSV](https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-ips-lycees-ap2023/exports/csv?delimiter=%3B)
 
 ## Installer: 
 
-
-Dans le terminal de VS Code, installer l'environnement virtuel et pandas 
+Dans le terminal de VS Code, installer l'environnement virtuel et importer pandas et matlotlib 
 ```
 uv venv
 uv pip install -r requirements.txt
