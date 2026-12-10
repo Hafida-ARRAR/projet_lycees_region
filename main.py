@@ -37,6 +37,14 @@ lycees_nouvelle_aquitaine = lycees_nouvelle_aquitaine[
 ]
 
 # NETTOYGE des valeurs nulles
+print("LYCEE A SUPPRIMER : ")
+lycees_supprimes = lycees_nouvelle_aquitaine[
+    lycees_nouvelle_aquitaine["va_men_total"].isna()
+]
+
+print(len(lycees_supprimes))
+
+
 lycees_nouvelle_aquitaine = lycees_nouvelle_aquitaine.dropna(subset=["va_men_total"])
 print("LYCEE SANS LES VIDES")
 print(lycees_nouvelle_aquitaine.shape)
