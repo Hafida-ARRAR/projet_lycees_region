@@ -13,7 +13,6 @@ Pour évaluer le **"mieux"**, on étudie le taux aux de réussite au bac, le tau
 |-------------------|-----------------|-------------------------|
 | 180 lycées généraux et technologiques de Nouvelle-Aquitaine, bac 2025 | Réussite, mentions ou valeur ajoutée | IPS moyen : 129,19 et 114,51 |
 
-
 ## Les données 
 
 > DEPP
@@ -22,6 +21,41 @@ Pour évaluer le **"mieux"**, on étudie le taux aux de réussite au bac, le tau
 ## la licence :
 
 > Licence Ouverte 2.0
+
+## Les ressources : 
+
+Les ressources sont à copier dans le dossier **'data'** :
+
+**Source "resultats" :**
+
+> fr-en-indicateurs-de-resultat-des-lycees-gt_v2
+- Un lycée, une session : secteur, taux de mentions, valeur ajoutée.
+- [Page](https://data.education.gouv.fr/explore/dataset/fr-en-indicateurs-de-resultat-des-lycees-gt_v2/)
+- [CSV](https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-indicateurs-de-resultat-des-lycees-gt_v2/exports/csv?delimiter=%3B)
+
+**Source "IPS" :**
+
+> fr-en-ips-lycees-ap2023
+- Un lycée, une rentrée scolaire : IPS de la voie générale et technologique.
+- [Page](https://data.education.gouv.fr/explore/dataset/fr-en-ips-lycees-ap2023/)
+- [CSV](https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-ips-lycees-ap2023/exports/csv?delimiter=%3B)
+
+## Installer: 
+
+Dans le terminal de VS Code, installer l'environnement virtuel et importer pandas et matlotlib 
+qui se trouve dans le fichier "requirements.txt"
+
+```powershell
+uv venv
+uv pip install -r requirements.txt
+```
+
+## Lancer
+Exécuter le script dans le terminal de VS Code	
+
+```powershell
+uv run python main.py
+```
 
 ## Préparation des données (filtres sur les données, colonnes retenues, valeurs exclues)
 
@@ -32,7 +66,7 @@ Pour évaluer le **"mieux"**, on étudie le taux aux de réussite au bac, le tau
 
 ### Valeurs exclues
 
-certains lycées ne disposent pas d'une valeur ajoutée (`va_men_total`). Pour cette études, ces lycés ont été exclus.
+certains lycées ne disposent pas d'une valeur ajoutée (`va_men_total`). Pour cette études, ces lycées ont été exclus.
 
 ### Nombre de lycées exclus
 
@@ -118,35 +152,6 @@ Après la fusion des deux jeux de données sur le code uai :
 
 > 0332346W LYCEE POLYVALENT PHILIPPE COUSTEAU (A ABSORBE L'UAI 0332835C EN 2025)
 
-
-## fichiers à copier dans le dossier **'data'** :
-
-**Source "resultats" :**
-
-> fr-en-indicateurs-de-resultat-des-lycees-gt_v2
-- Un lycée, une session : secteur, taux de mentions, valeur ajoutée.
-- [Page](https://data.education.gouv.fr/explore/dataset/fr-en-indicateurs-de-resultat-des-lycees-gt_v2/)
-- [CSV](https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-indicateurs-de-resultat-des-lycees-gt_v2/exports/csv?delimiter=%3B)
-
-**Source "IPS" :**
-
-> fr-en-ips-lycees-ap2023
-- Un lycée, une rentrée scolaire : IPS de la voie générale et technologique.
-- [Page](https://data.education.gouv.fr/explore/dataset/fr-en-ips-lycees-ap2023/)
-- [CSV](https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-ips-lycees-ap2023/exports/csv?delimiter=%3B)
-
-## Installer: 
-
-Dans le terminal de VS Code, installer l'environnement virtuel et importer pandas et matlotlib 
-```
-uv venv
-uv pip install -r requirements.txt
-```
-
-## Exécuter le script dans le terminal de VS Code	
-```
-uv run python main.py
-```
 ## Résultats :
 
 ### Résultats par secteur
@@ -194,7 +199,7 @@ uv run python main.py
 
 > nuage-ips-mentions.png
 
-![tranches](figures/nuage-ips-mentions.png " IPS et taux de mentions, une couleur par secteur")
+![Nuage de points](figures/nuage-ips-mentions.png " IPS et taux de mentions, une couleur par secteur")
 
 
 > tranches-ips.png
