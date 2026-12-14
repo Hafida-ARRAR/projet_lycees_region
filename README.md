@@ -13,6 +13,8 @@ Pour évaluer le **"mieux"**, on étudie le taux aux de réussite au bac, le tau
 |-------------------|-----------------|-------------------------|
 | 180 lycées généraux et technologiques de Nouvelle-Aquitaine, bac 2025 | Réussite, mentions ou valeur ajoutée | IPS moyen : 129,19 et 114,51 |
 
+**IPS moyen :** pour les lycées privés sous contrat **129,19** et **114,51** pour les lycées publics
+
 ## Les données 
 
 > DEPP
@@ -138,7 +140,7 @@ Pour l'étude, seul l'IPS de la voie générale et technologique (`ips_voie_gt`)
 *La quasi-totalité des lycées exclus sont des **lycées professionnels***
 *L'étude porte sur la voie voie générale et technologique par conséquence il n'y a pas d'incidence sur l'étude.*
 
-## Fusion des données
+### Fusion des données
 
 Après la fusion des deux jeux de données sur le code uai :
 
