@@ -57,7 +57,8 @@ Exécuter le script dans le terminal de VS Code
 uv run python main.py
 ```
 
-## Préparation des données (filtres sur les données, colonnes retenues, valeurs exclues)
+## Préparation des données 
+### filtres sur les données, colonnes retenues, valeurs exclues
 
 - resultats : **session 2025**
 - IPS : **rentrée 2024-2025**
@@ -195,7 +196,7 @@ Après la fusion des deux jeux de données sur le code uai :
 *les nombres de lycées sont très différents entre les secteurs. Dans la tranche supérieure à 140 la comparaison repose*
 *sur seulement 3 lycées privés et 1 lycée public.*
 
-### Figures
+### Les figures :
 
 > nuage-ips-mentions.png
 
@@ -206,7 +207,7 @@ Après la fusion des deux jeux de données sur le code uai :
 
 ![tranches](figures/tranches-ips.png "Taux de mentions moyen par tranche d'IPS")
 
-## Conclusion
+## Conclusion :
 
 **Les lycées privés sous contrat*** présentent 
 - un IPS moyen de  **129,19** contre **114,51** pour **les lycées publics**.
