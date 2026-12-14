@@ -33,14 +33,14 @@ Les ressources sont à copier dans le dossier **'data'** :
 > fr-en-indicateurs-de-resultat-des-lycees-gt_v2
 - Un lycée, une session : secteur, taux de mentions, valeur ajoutée.
 - [Page](https://data.education.gouv.fr/explore/dataset/fr-en-indicateurs-de-resultat-des-lycees-gt_v2/)
-- [CSV](https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-indicateurs-de-resultat-des-lycees-gt_v2/exports/csv?delimiter=%3B)
+
 
 **Source "IPS" :**
 
 > fr-en-ips-lycees-ap2023
 - Un lycée, une rentrée scolaire : IPS de la voie générale et technologique.
 - [Page](https://data.education.gouv.fr/explore/dataset/fr-en-ips-lycees-ap2023/)
-- [CSV](https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-ips-lycees-ap2023/exports/csv?delimiter=%3B)
+
 
 ## Installer: 
 
